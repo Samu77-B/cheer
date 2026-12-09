@@ -1,4 +1,5 @@
 User-agent: *
+Allow: /
 Disallow: /build/
 
 Sitemap: https://cheerorganisationltd.com/sitemap.xml

@@ -50,7 +50,7 @@ In Sanity: **API → Webhooks** → add a webhook that hits your host’s deploy
 | Pages → Programmes | Also the six programme card images                                    |
 | Announcements    | Banner above the header (first active announcement)                     |
 
-Events listings stay on **UrNextEvent** (`events.html` embed).
+Events listings stay on **UrNextEvent** (`events.html` embed for checkout). Search engines do not read that embed, so `npm run events:sync` writes the on-sale shows into the HTML, including a page per concert under `events/`. Run it before deploy whenever a show is added or sold out. It leaves the existing pages alone if UrNextEvent cannot be reached.
 
 ### Images
 

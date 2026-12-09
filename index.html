@@ -3,35 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CHEER Organisation Ltd | Community Arts &amp; My Band Sabula</title>
-  <meta name="description" content="Community, Health, Educational entertainment &amp; Empowerment for Resilience. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
+  <title>CHEER Organisation Ltd | My Band Sabula Tickets &amp; Community Arts</title>
+  <meta name="description" content="Buy My Band Sabula concert tickets. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
   <link rel="canonical" href="https://cheerorganisationltd.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CHEER Organisation Ltd">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="CHEER Organisation Ltd | Community Arts &amp; My Band Sabula">
-  <meta property="og:description" content="Community, Health, Educational entertainment &amp; Empowerment for Resilience. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
+  <meta property="og:title" content="CHEER Organisation Ltd | My Band Sabula Tickets &amp; Community Arts">
+  <meta property="og:description" content="Buy My Band Sabula concert tickets. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
   <meta property="og:url" content="https://cheerorganisationltd.com/">
   <meta property="og:image" content="https://cheerorganisationltd.com/assets/concert01.JPG">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CHEER Organisation Ltd | Community Arts &amp; My Band Sabula">
-  <meta name="twitter:description" content="Community, Health, Educational entertainment &amp; Empowerment for Resilience. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
+  <meta name="twitter:title" content="CHEER Organisation Ltd | My Band Sabula Tickets &amp; Community Arts">
+  <meta name="twitter:description" content="Buy My Band Sabula concert tickets. CHEER brings people together through inclusive arts, music and community programmes across the UK.">
   <meta name="twitter:image" content="https://cheerorganisationltd.com/assets/concert01.JPG">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/assets/cheer-logo-trans-bkg-fav.png?v=2" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=37">
+  <link rel="stylesheet" href="/css/styles.css?v=38">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://cheerorganisationltd.com/#website",
+        "url": "https://cheerorganisationltd.com/",
+        "name": "CHEER Organisation Ltd",
+        "publisher": { "@id": "https://cheerorganisationltd.com/#organization" },
+        "inLanguage": "en-GB"
+      },
+      {
+    "@type": ["NGO", "Organization"],
+    "@id": "https://cheerorganisationltd.com/#organization",
     "name": "CHEER Organisation Ltd",
     "alternateName": "CHEER",
     "url": "https://cheerorganisationltd.com/",
     "logo": "https://cheerorganisationltd.com/assets/cheer-logo-trans-bkg.png",
     "description": "Community, Health, Educational entertainment and Empowerment for Resilience. CHEER delivers inclusive arts, music and community programmes for public benefit, including My Band Sabula.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    "subOrganization": {
+      "@type": "MusicGroup",
+      "@id": "https://cheerorganisationltd.com/sabula.html#group",
+      "name": "My Band Sabula",
+      "url": "https://cheerorganisationltd.com/sabula.html"
+    },
     "email": "hello@cheerorganisationltd.com",
     "contactPoint": [
       {
@@ -48,6 +70,8 @@
       }
     ],
     "sameAs": []
+      }
+    ]
   }
   </script>
 </head>
@@ -64,7 +88,7 @@
           <a href="/about.html">About</a>
           <a href="/sabula.html">My Band Sabula</a>
           <a href="/activities.html">Programmes</a>
-          <a href="/events.html">Events</a>
+          <a href="/events.html">Tickets</a>
           <a href="/get-involved.html">Get involved</a>
           <a href="/contact.html">Contact</a>
         </nav>
@@ -73,7 +97,7 @@
         <a href="/about.html">About</a>
         <a href="/sabula.html">My Band Sabula</a>
         <a href="/activities.html">Programmes</a>
-        <a href="/events.html">Events</a>
+        <a href="/events.html">Tickets</a>
         <a href="/contact.html">Contact</a>
       </nav>
       <a class="btn btn-donate btn-donate-desktop" href="/get-involved.html">Get involved</a>
@@ -90,7 +114,10 @@
         <h1>CHEER</h1>
         <p class="cheer-meaning">Community, Health, Educational entertainment &amp; Empowerment for Resilience</p>
         <p class="lede" data-cms="home.heroLede">Inclusive arts, music and community programmes that improve education, wellbeing and social connection, with My Band Sabula.</p>
-        <a class="btn" href="#what-we-do">What we do</a>
+        <div class="hero-actions">
+          <a class="btn" href="/events.html">Buy tickets</a>
+          <a class="btn btn-ghost" href="#what-we-do">What we do</a>
+        </div>
       </div>
     </section>
 
@@ -121,12 +148,14 @@
 
     <section class="featured">
       <div class="wrap feature-grid">
-        <a class="feature-card" href="/events.html" data-cms="home.featureEvents">
-          <img src="/assets/whats-on2.jpg?v=1" alt="My Band Sabula performing live">
+        <a class="feature-card" href="/events/boxing-day-with-my-band-sabula.html" data-cms="home.featureEvents">
+          <img src="https://urnextevent.com/api/events/cmx3ubs5k00003uqdbaq9flnm/hero" alt="Boxing day with My Band Sabula">
           <div>
-            <p class="eyebrow">Next event</p>
-            <h2>See what's on</h2>
-            <p>Buy tickets for upcoming concerts here. Community sessions are often free and listed separately.</p>
+            <!-- seo-feature:start -->
+<p class="eyebrow">On sale now</p>
+            <h2>Boxing day with My Band Sabula</h2>
+            <p>Saturday, 26 December 2026, 9:30 pm at Safari L4 Lounge. Tickets from £25.</p>
+<!-- seo-feature:end -->
           </div>
         </a>
         <a class="feature-card" href="/sabula.html" data-cms="home.featureSabula">
@@ -228,7 +257,7 @@
       <div>
         <h2>Follow us</h2>
         <p data-cms="settings.social">Facebook, Instagram, YouTube, and LinkedIn — TBC.</p>
-        <p><a href="/events.html">Events and tickets</a></p>
+        <p><a href="/events.html">Buy concert tickets</a></p>
       </div>
     </div>
     <p class="legal-links"><a href="/terms.html">Terms and conditions</a> &middot; <a href="/privacy.html">Privacy policy</a></p>
