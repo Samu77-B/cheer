@@ -9,6 +9,10 @@
     ".btn.sold-out,.btn:disabled{background:#5c5c5c!important;color:#fff!important;filter:none}" +
     "@media (max-width:700px){.card.split{grid-template-columns:1fr}.card.split .img-col{height:22rem!important;min-height:22rem!important}}";
 
+  var posters = {
+    cmx3ubs5k00003uqdbaq9flnm: "/assets/boxing-day-poster.jpg",
+  };
+
   function inject(host) {
     var root = host.shadowRoot;
     if (!root || root.querySelector("style[data-cheer-une]")) return;
@@ -18,15 +22,28 @@
     root.appendChild(style);
   }
 
+  function applyPoster(host) {
+    var root = host.shadowRoot;
+    if (!root) return;
+    root.querySelectorAll("img").forEach(function (img) {
+      var src = img.getAttribute("src") || "";
+      Object.keys(posters).forEach(function (id) {
+        if (src.indexOf("/api/events/" + id + "/") !== -1) img.setAttribute("src", posters[id]);
+      });
+    });
+  }
+
   function watch(host) {
     var tries = 0;
     var timer = setInterval(function () {
       tries += 1;
       if (host.shadowRoot) {
         inject(host);
+        applyPoster(host);
         new MutationObserver(function () {
           inject(host);
-        }).observe(host.shadowRoot, { childList: true });
+          applyPoster(host);
+        }).observe(host.shadowRoot, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
         clearInterval(timer);
       }
       if (tries > 60) clearInterval(timer);

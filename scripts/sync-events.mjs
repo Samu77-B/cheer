@@ -14,6 +14,14 @@ const SITE = "https://cheerorganisationltd.com";
 const ORGANISER = "my-band-sabula";
 const API = `https://urnextevent.com/api/embed/organisers/${ORGANISER}`;
 const FALLBACK_IMAGE = `${SITE}/assets/whats-on2.jpg`;
+const LOCAL_POSTERS = {
+  "boxing-day-with-my-band-sabula": `${SITE}/assets/boxing-day-poster.jpg`,
+};
+
+function eventImage(event) {
+  if (!event) return FALLBACK_IMAGE;
+  return LOCAL_POSTERS[event.slug] || event.image || FALLBACK_IMAGE;
+}
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -249,7 +257,7 @@ function eventSchema(event, when, where) {
     name: event.title,
     description,
     url: pageUrl(event.slug),
-    image: [event.image || FALLBACK_IMAGE],
+    image: [eventImage(event)],
     startDate: event.startDate,
     endDate: event.endDate,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -289,7 +297,7 @@ function detailPage(event, when, where) {
   const from = lowestPrice(event);
   const title = `${event.title} tickets | CHEER`;
   const description = metaDescription(event, when, where, from);
-  const image = event.image || FALLBACK_IMAGE;
+  const image = eventImage(event);
   const acts = supportingActs(event);
   const prices = priceLines(event);
   const mapQuery = encodeURIComponent(where.line);
@@ -468,7 +476,7 @@ function detailPage(event, when, where) {
     </div>
   </footer>
   <script src="https://urnextevent.com/embed.js" defer></script>
-  <script src="/js/une-theme.js?v=2" defer></script>
+  <script src="/js/une-theme.js?v=3" defer></script>
   <script src="/js/cms-content.js?v=1" defer></script>
   <script src="/js/privacy-notice.js?v=1" defer></script>
 </body>
@@ -503,7 +511,7 @@ function hubListing(events) {
 
 function hubMeta(events) {
   const first = events[0];
-  const image = first?.image || FALLBACK_IMAGE;
+  const image = eventImage(first);
   let title = "My Band Sabula Tickets | CHEER Concerts in London";
   let description =
     "Official tickets for My Band Sabula and CHEER concerts in London. When a show is on sale, book a seat or a table here. Community sessions are often free.";
@@ -714,7 +722,7 @@ async function main() {
   let indexHtml = readFileSync(indexPath, "utf8");
   indexHtml = replaceMarked(indexHtml, "seo-feature", featureInner(first));
   const featureHref = first ? `/events/${first.slug}.html` : "/events.html";
-  const featureImage = first?.image || "/assets/whats-on2.jpg?v=1";
+  const featureImage = eventImage(first);
   const featureAlt = first?.title || "My Band Sabula performing live";
   indexHtml = indexHtml.replace(
     /(<a class="feature-card" href=")[^"]*(" data-cms="home\.featureEvents">\s*<img src=")[^"]*(" alt=")[^"]*(")/,
